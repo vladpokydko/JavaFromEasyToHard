@@ -5,12 +5,24 @@ import lombok.Setter;
 
 @Getter
 @Setter
+
 public class Dog {
+    private static int dogCount;
+
     private int paws = 4;
     private int tail = 1;
     private String name;
     private String breed;
     private String size;
+
+    public Dog(){
+        dogCount++;
+        System.out.println("Dog's count is " + dogCount);
+    }
+
+    public static int getDogCount(){
+        return dogCount;
+    };
 
     public void setName(String name) {
         this.name = name;
@@ -82,6 +94,10 @@ public class Dog {
 
 
     public void bite() {
-
+        if (dogCount>2){
+            System.out.println("Dog's are biting you");
+        } else {
+            bark();
+        }
     }
 }
